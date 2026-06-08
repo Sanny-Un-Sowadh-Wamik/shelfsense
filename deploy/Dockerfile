@@ -12,6 +12,11 @@ ENV HOME=/home/user \
     PYTHONUNBUFFERED=1
 WORKDIR /home/user/app
 
+# The package is pip-installed into site-packages, so pin artifact paths to the app dir
+# explicitly (config.py reads these SHELFSENSE_* env vars).
+ENV SHELFSENSE_ARTIFACTS=/home/user/app/artifacts \
+    SHELFSENSE_DATA_PROCESSED=/home/user/app/data/processed
+
 COPY --chown=user pyproject.toml README.md ./
 COPY --chown=user src ./src
 COPY --chown=user dashboard ./dashboard
