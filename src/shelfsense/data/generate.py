@@ -161,13 +161,22 @@ def generate(cfg: Settings | None = None) -> Panel:
     mu = np.exp(log_mu.to_numpy() + overdispersion).clip(0.05, None)
     demand_true = rng.poisson(mu)
 
-    # ---- rare stockouts (more likely on demand surges) ----
+    # ---- stockouts: driven by demand pressure (spikes outrun replenishment) ----
+    # Reference = each store-item's typical demand; a busy day (pressure > 1) is where
+    # actual demand outruns the stock kept for an average day → realistic, learnable.
+    mu_ref = (
+        pd.Series(mu)
+        .groupby([panel["store_id"].to_numpy(), panel["item_id"].to_numpy()])
+        .transform("median")
+        .to_numpy()
+    )
+    pressure = mu / (mu_ref + 1e-9)
     stockout_prob = np.clip(
-        0.015
+        0.006
+        + 0.10 * np.clip(pressure - 1.0, 0, None)
         + 0.05 * panel["on_promo"].to_numpy()
-        + 0.04 * panel["is_holiday"].to_numpy()
-        + 0.03 * (panel["temp_z"].to_numpy() > 1.5),
-        0.0, 0.25,
+        + 0.04 * panel["is_holiday"].to_numpy(),
+        0.0, 0.5,
     )
     stockout = (rng.random(len(panel)) < stockout_prob).astype(int)
     capacity = np.floor(demand_true * rng.uniform(0.3, 0.7, len(panel))).astype(int)

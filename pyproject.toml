@@ -42,7 +42,9 @@ lstm = ["tensorflow>=2.16"]    # Apple-Silicon: train via the manual eager loop,
 spark = ["pyspark>=3.5"]       # offline big-data ETL (M5); not needed for the live pipeline
 
 [dependency-groups]
-dev = ["pytest>=8.3", "ruff>=0.7"]
+# Always available in local dev (used by training + tracking). Heavier/optional
+# libs (shap, geopandas, tensorflow, anthropic) stay in extras above.
+dev = ["pytest>=8.3", "ruff>=0.7", "optuna>=4.0", "mlflow>=2.16"]
 
 [build-system]
 requires = ["hatchling"]

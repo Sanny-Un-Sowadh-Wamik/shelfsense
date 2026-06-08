@@ -85,10 +85,10 @@ uv run streamlit run dashboard/app.py     # dashboard
 ## Build status
 
 - [x] Repo scaffold, config, tooling (uv / ruff / pytest)
-- [ ] Data layer — synthetic generator + source-ladder loader + weather/holidays
-- [ ] Feature engineering (leakage-free, walk-forward safe)
-- [ ] Forecasting ladder (random-walk → ARIMA → LGBM/XGB+Optuna → LSTM) + MLflow
-- [ ] Stockout (SMOTE) + anomaly (IsolationForest) + SHAP reason-codes
+- [x] Data layer — synthetic generator + source-ladder loader + weather/holidays
+- [x] Feature engineering (leakage-free, walk-forward safe) — 28 features, 1.3M rows in ~2s
+- [x] Forecasting ladder (naive → seasonal-naive → LightGBM/XGBoost + Optuna) + MLflow registry · *LSTM optional/stretch*
+- [x] Stockout (train-fold SMOTE) + anomaly (IsolationForest) + SHAP reason-codes
 - [ ] Promo uplift / A-B module
 - [ ] Store segmentation (PCA + K-means) + geospatial map
 - [ ] FastAPI + WebSocket service + pytest
@@ -96,6 +96,15 @@ uv run streamlit run dashboard/app.py     # dashboard
 - [ ] Claude briefing layer
 - [ ] Next.js / Vercel front end
 - [ ] GitHub Actions CI/CD + nightly retrain
+
+### Results so far (synthetic panel, walk-forward, reported as measured)
+| task | model | headline |
+|---|---|---|
+| Demand forecast | LightGBM (global) | MAE **−43%** vs seasonal-naive (RMSE 3.54, 1.3M rows) |
+| Stockout (rare ~3.8%) | LightGBM + class weight | ROC-AUC **0.81**, catches **71%** of stockouts |
+| Anomaly (rare 0.15%) | IsolationForest | ROC-AUC **0.80** |
+
+*Optuna tuning gave no lift over well-chosen LightGBM defaults — said plainly rather than dressed up. Per-series ARIMA is impractical across hundreds of series and isn't competitive here, so seasonal-naive is the classical baseline.*
 
 ## Honest guardrails
 
