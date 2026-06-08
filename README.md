@@ -2,6 +2,8 @@
 
 > An end-to-end platform that **forecasts product demand, flags stockout & spoilage risk, measures promotion uplift, and explains every recommendation** — built on real retail data and deployed as a live web app.
 
+**🔴 Live demo:** https://sanny2005-shelfsense.hf.space
+
 **Why this exists:** I work the floor at a large retailer. I watched stockouts and over-ordering happen in real time, so I built the system that predicts them. Every module is justified by that problem — nothing is bolted on for show.
 
 This one project spans four roles: **Data Engineering** (ingestion + ETL + warehouse), **Data Science / ML** (forecasting, anomaly, uplift, SHAP), **Data Analysis** (BI + insight), and **SWE** (FastAPI service, dashboard, tests, CI/CD).
@@ -97,9 +99,10 @@ uv run --extra explain streamlit run dashboard/app.py            # dashboard
 - [x] FastAPI + WebSocket service + pytest (30 tests green)
 - [x] Streamlit dashboard (forecast · risk+SHAP · store map · uplift · live alerts · briefing) — built
 - [x] Claude briefing layer (Claude when keyed, templated fallback otherwise)
-- [ ] **Deploy to HF Spaces** (dashboard + API) — next
+- [x] **Deployed live** — Streamlit dashboard on HF Spaces → https://sanny2005-shelfsense.hf.space
+- [x] GitHub Actions CI/CD + nightly retrain (workflows in `.github/workflows/`)
 - [ ] Next.js / Vercel front end (optional stretch)
-- [ ] GitHub Actions CI/CD + nightly retrain
+- [ ] API deployed as its own HF Space (optional — dashboard is self-contained)
 
 ### Results so far (synthetic panel, walk-forward, reported as measured)
 | task | model | headline |

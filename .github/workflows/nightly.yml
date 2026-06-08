@@ -1,0 +1,38 @@
+name: Nightly retrain
+
+# Rebuilds the dataset, retrains the models, refreshes the serving frame, and
+# (if HF_TOKEN is set as a repo secret) redeploys the dashboard — the MLOps loop.
+on:
+  schedule:
+    - cron: "0 17 * * *"   # 17:00 UTC daily (~early morning AEST)
+  workflow_dispatch:
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Rebuild dataset + retrain + refresh serving
+        run: |
+          uv run python scripts/build_dataset.py
+          uv run python scripts/train.py --no-mlflow --trials 5
+          uv run --extra explain python scripts/train_risk.py --no-mlflow
+          uv run python scripts/analyze.py
+          uv run python scripts/build_serving.py
+
+      - name: Redeploy to HF Space (if token configured)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -n "$HF_TOKEN" ]; then
+            mkdir -p ~/.cache/huggingface && printf '%s' "$HF_TOKEN" > ~/.cache/huggingface/token
+            uv run python scripts/deploy_hf.py
+          else
+            echo "HF_TOKEN secret not set — skipping redeploy (tests/retrain still validated)."
+          fi
