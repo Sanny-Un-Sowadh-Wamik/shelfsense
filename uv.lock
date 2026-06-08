@@ -3818,6 +3818,7 @@ tune = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "httpx" },
     { name = "mlflow" },
     { name = "optuna" },
     { name = "pytest" },
@@ -3861,6 +3862,7 @@ provides-extras = ["tune", "explain", "geo", "llm", "lstm", "spark"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "httpx", specifier = ">=0.27" },
     { name = "mlflow", specifier = ">=2.16" },
     { name = "optuna", specifier = ">=4.0" },
     { name = "pytest", specifier = ">=8.3" },

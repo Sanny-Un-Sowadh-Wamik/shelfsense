@@ -77,9 +77,12 @@ tests/
 ```bash
 uv sync                                   # build the .venv (py3.11)
 uv run python scripts/build_dataset.py    # synthetic by default; --source auto for real
-uv run python scripts/train.py            # forecasting ladder + stockout + anomaly (MLflow)
-uv run uvicorn shelfsense.api.main:app --reload   # API at :8000/docs
-uv run streamlit run dashboard/app.py     # dashboard
+uv run python scripts/train.py            # forecasting ladder (MLflow-tracked)
+uv run --extra explain python scripts/train_risk.py   # stockout + anomaly + SHAP
+uv run python scripts/analyze.py          # promo uplift + store segmentation
+uv run python scripts/build_serving.py    # precompute the serving frame
+uv run --extra explain uvicorn shelfsense.api.main:app --reload   # API at :8000/docs
+uv run --extra explain streamlit run dashboard/app.py            # dashboard
 ```
 
 ## Build status
@@ -91,7 +94,7 @@ uv run streamlit run dashboard/app.py     # dashboard
 - [x] Stockout (train-fold SMOTE) + anomaly (IsolationForest) + SHAP reason-codes
 - [ ] Promo uplift / A-B module
 - [ ] Store segmentation (PCA + K-means) + geospatial map
-- [ ] FastAPI + WebSocket service + pytest
+- [x] FastAPI + WebSocket service + pytest (28 tests green)
 - [ ] Streamlit dashboard → deploy live (HF Spaces)
 - [ ] Claude briefing layer
 - [ ] Next.js / Vercel front end
@@ -100,7 +103,7 @@ uv run streamlit run dashboard/app.py     # dashboard
 ### Results so far (synthetic panel, walk-forward, reported as measured)
 | task | model | headline |
 |---|---|---|
-| Demand forecast | LightGBM (global) | MAE **−43%** vs seasonal-naive (RMSE 3.54, 1.3M rows) |
+| Demand forecast | LightGBM (global) | MAE **−39%** vs seasonal-naive (RMSE 3.64, 1.3M rows) |
 | Stockout (rare ~3.8%) | LightGBM + class weight | ROC-AUC **0.81**, catches **71%** of stockouts |
 | Anomaly (rare 0.15%) | IsolationForest | ROC-AUC **0.80** |
 
