@@ -94,10 +94,11 @@ uv run --extra explain streamlit run dashboard/app.py            # dashboard
 - [x] Stockout (train-fold SMOTE) + anomaly (IsolationForest) + SHAP reason-codes
 - [ ] Promo uplift / A-B module
 - [ ] Store segmentation (PCA + K-means) + geospatial map
-- [x] FastAPI + WebSocket service + pytest (28 tests green)
-- [ ] Streamlit dashboard → deploy live (HF Spaces)
-- [ ] Claude briefing layer
-- [ ] Next.js / Vercel front end
+- [x] FastAPI + WebSocket service + pytest (30 tests green)
+- [x] Streamlit dashboard (forecast · risk+SHAP · store map · uplift · live alerts · briefing) — built
+- [x] Claude briefing layer (Claude when keyed, templated fallback otherwise)
+- [ ] **Deploy to HF Spaces** (dashboard + API) — next
+- [ ] Next.js / Vercel front end (optional stretch)
 - [ ] GitHub Actions CI/CD + nightly retrain
 
 ### Results so far (synthetic panel, walk-forward, reported as measured)
