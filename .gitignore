@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+*.env
+kaggle.json
+.kaggle/
+
+# Data & artifacts (keep only a small committed sample)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/processed/sample_*.parquet
+artifacts/*
+!artifacts/.gitkeep
+mlruns/
+mlflow.db
+
+# Node / Next.js (front end added later)
+node_modules/
+.next/
+out/
+
+# OS
+.DS_Store
